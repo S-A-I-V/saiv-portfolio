@@ -16,7 +16,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
 
     <div class="max-w-lg">
-      <form class="space-y-5" action="#" method="POST">
+      <form id="contact-form" class="space-y-5">
         <div>
           <label
             for="name"
@@ -66,11 +66,49 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <button
           type="submit"
+          id="contact-btn"
           class="rounded border border-[var(--color-terminal-green)] px-6 py-2.5 font-terminal text-sm text-[var(--color-terminal-green)] transition-all hover:bg-[var(--color-terminal-green)]/10"
         >
           send message →
         </button>
+        <p id="contact-status" class="mt-3 font-terminal text-sm hidden"></p>
       </form>
+
+      <script>
+        const form = document.getElementById("contact-form") as HTMLFormElement;
+        const btn = document.getElementById("contact-btn") as HTMLButtonElement;
+        const status = document.getElementById("contact-status") as HTMLElement;
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          btn.disabled = true;
+          btn.textContent = "sending...";
+          status.classList.add("hidden");
+
+          const data = Object.fromEntries(new FormData(form));
+          try {
+            const res = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+            if (res.ok) {
+              status.textContent = "Message sent!";
+              status.style.color = "var(--color-terminal-green)";
+              form.reset();
+            } else {
+              status.textContent = "Failed to send. Try again.";
+              status.style.color = "var(--color-terminal-red)";
+            }
+          } catch {
+            status.textContent = "Network error. Try again.";
+            status.style.color = "var(--color-terminal-red)";
+          }
+          status.classList.remove("hidden");
+          btn.disabled = false;
+          btn.textContent = "send message →";
+        });
+      </script>
 
       <div class="mt-12 border-t border-[var(--color-border)] pt-8">
         <p
