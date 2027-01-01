@@ -1,10 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
 
-const projects = (await getCollection("projects")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+// Projects will be fetched from Supabase — wiring in next step
+const projects: any[] = [];
 ---
 
 <BaseLayout
@@ -21,72 +19,9 @@ const projects = (await getCollection("projects")).sort(
       >
         Projects
       </h1>
+      <p class="mt-2 text-[var(--color-text-secondary)]">
+        Coming soon — Supabase CMS wiring in progress.
+      </p>
     </div>
-
-    {
-      projects.length === 0 ? (
-        <div class="py-20 text-center">
-          <p class="font-terminal text-[var(--color-text-muted)]">
-            Projects coming soon.
-          </p>
-        </div>
-      ) : (
-        <div class="grid gap-4 sm:grid-cols-2">
-          {projects.map((project) => (
-            <div class="rounded border border-[var(--color-border)] p-6 transition-all hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)]">
-              <div class="flex items-center gap-2">
-                <h2 class="font-terminal text-lg text-[var(--color-text-primary)]">
-                  {project.data.title}
-                </h2>
-                <span
-                  class:list={[
-                    "rounded px-1.5 py-0.5 font-terminal text-[10px]",
-                    project.data.status === "active"
-                      ? "bg-[var(--color-terminal-green)]/10 text-[var(--color-terminal-green)]"
-                      : project.data.status === "completed"
-                        ? "bg-[var(--color-terminal-blue)]/10 text-[var(--color-terminal-blue)]"
-                        : "bg-[var(--color-text-muted)]/10 text-[var(--color-text-muted)]",
-                  ]}
-                >
-                  {project.data.status}
-                </span>
-              </div>
-              <p class="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                {project.data.description}
-              </p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                {project.data.tags.map((tag) => (
-                  <span class="rounded border border-[var(--color-border)] px-2 py-0.5 font-terminal text-xs text-[var(--color-text-muted)]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div class="mt-4 flex gap-3 font-terminal text-xs">
-                {project.data.url && (
-                  <a
-                    href={project.data.url}
-                    target="_blank"
-                    rel="noopener"
-                    class="text-[var(--color-terminal-blue)] hover:underline"
-                  >
-                    live →
-                  </a>
-                )}
-                {project.data.repo && (
-                  <a
-                    href={project.data.repo}
-                    target="_blank"
-                    rel="noopener"
-                    class="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-                  >
-                    source →
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      )
-    }
   </section>
 </BaseLayout>

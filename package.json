@@ -10,12 +10,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.0",
     "@astrojs/react": "^4.4.0",
-    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.3.0",
     "@astrojs/tailwind": "^6.0.2",
     "@astrojs/vercel": "8.2.11",
+    "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/vite": "^4.1.10",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
