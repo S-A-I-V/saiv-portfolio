@@ -1,0 +1,106 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, tags, category } =
+  post.data;
+
+const dateStr = pubDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={pubDate.toISOString()}
+  tags={tags}
+  image={heroImage}
+>
+  <article class="py-8">
+    <header class="mb-10">
+      <div
+        class="mb-4 flex items-center gap-3 font-terminal text-xs text-[var(--color-text-muted)]"
+      >
+        <time datetime={pubDate.toISOString()}>{dateStr}</time>
+        <span>·</span>
+        <span class="text-[var(--color-terminal-amber)]">{category}</span>
+      </div>
+
+      <h1
+        class="font-terminal text-3xl font-bold leading-tight text-[var(--color-terminal-green)] glow-green md:text-4xl"
+      >
+        {title}
+      </h1>
+
+      <p class="mt-3 text-lg text-[var(--color-text-secondary)]">
+        {description}
+      </p>
+
+      {
+        tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span class="rounded border border-[var(--color-border)] px-2 py-0.5 font-terminal text-xs text-[var(--color-text-muted)]">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        updatedDate && (
+          <p class="mt-3 font-terminal text-xs text-[var(--color-text-muted)] italic">
+            Updated:{" "}
+            {updatedDate.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      heroImage && (
+        <img
+          src={heroImage}
+          alt={title}
+          class="mb-10 w-full rounded border border-[var(--color-border)]"
+          loading="lazy"
+        />
+      )
+    }
+
+    <!-- Blog content -->
+    <div
+      class="prose prose-invert max-w-none prose-headings:font-terminal prose-headings:text-[var(--color-terminal-green)] prose-a:text-[var(--color-terminal-blue)] prose-a:no-underline hover:prose-a:underline prose-code:text-[var(--color-terminal-amber)] prose-pre:border prose-pre:border-[var(--color-border)] prose-pre:bg-[var(--color-bg-secondary)] prose-img:rounded prose-img:border prose-img:border-[var(--color-border)]"
+    >
+      <slot />
+    </div>
+
+    <!-- Giscus comments placeholder -->
+    <section class="mt-16 border-t border-[var(--color-border)] pt-8">
+      <h2
+        class="mb-6 font-terminal text-lg text-[var(--color-terminal-green)]"
+      >
+        // comments
+      </h2>
+      <div id="giscus-container">
+        <p class="font-terminal text-sm text-[var(--color-text-muted)]">
+          Comments powered by GitHub Discussions — coming soon.
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

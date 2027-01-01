@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="About" description="A bit about me.">
+  <section class="py-8">
+    <div class="mb-8">
+      <p class="font-terminal text-sm text-[var(--color-terminal-green)]">
+        <span class="text-[var(--color-text-muted)]">$</span> cat ~/about.md
+      </p>
+      <h1
+        class="mt-2 text-3xl font-bold text-[var(--color-text-primary)] md:text-4xl"
+      >
+        About
+      </h1>
+    </div>
+
+    <div class="max-w-2xl space-y-6 text-[var(--color-text-secondary)]">
+      <p>
+        Hey, I'm Saideep. This is my corner of the internet where I document
+        what I build and what I learn.
+      </p>
+      <p class="font-terminal text-sm text-[var(--color-text-muted)] italic">
+        // content coming soon — check back or follow the blog for updates.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

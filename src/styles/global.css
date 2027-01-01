@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ASCII Terminal Theme - Core Design Tokens */
+@theme {
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-bg-card: #161616;
+  --color-bg-hover: #1a1a1a;
+
+  --color-terminal-green: #00ff41;
+  --color-terminal-amber: #ffb000;
+  --color-terminal-blue: #00d4ff;
+  --color-terminal-red: #ff3333;
+  --color-terminal-purple: #b967ff;
+
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #888888;
+  --color-text-muted: #555555;
+
+  --color-border: #222222;
+  --color-border-hover: #333333;
+
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code",
+    ui-monospace, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Base styles */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Mono accent for headings and terminal elements */
+.font-terminal {
+  font-family: var(--font-mono);
+}
+
+/* CRT scanline overlay - toggle with .crt class on body */
+.crt::after {
+  content: "";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ASCII art pre blocks */
+.ascii-art {
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  white-space: pre;
+  color: var(--color-terminal-green);
+  font-size: clamp(0.35rem, 1.2vw, 0.75rem);
+  user-select: none;
+}
+
+/* Cursor blink animation */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink::after {
+  content: "█";
+  animation: blink 1s step-end infinite;
+  color: var(--color-terminal-green);
+}
+
+/* Typing animation */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typing {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--color-terminal-green);
+  animation:
+    typing 2s steps(40) 1s forwards,
+    blink 0.75s step-end infinite;
+  width: 0;
+}
+
+/* Glow effect for terminal accent text */
+.glow-green {
+  text-shadow:
+    0 0 5px rgba(0, 255, 65, 0.4),
+    0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.glow-amber {
+  text-shadow:
+    0 0 5px rgba(255, 176, 0, 0.4),
+    0 0 20px rgba(255, 176, 0, 0.1);
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(0, 255, 65, 0.2);
+  color: var(--color-terminal-green);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Smooth page transitions */
+@view-transition {
+  navigation: auto;
+}

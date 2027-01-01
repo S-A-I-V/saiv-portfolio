@@ -1,0 +1,168 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const recentPosts = (
+  await getCollection("posts", ({ data }) => !data.draft)
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+
+<BaseLayout
+  title="Home"
+  description="Personal portfolio — projects, blog, and more."
+>
+  <!-- Hero Section with ASCII Art -->
+  <section class="flex min-h-[70vh] flex-col justify-center py-16">
+    <pre class="ascii-art mb-8" aria-hidden="true">
+{`
+ ███████╗ █████╗ ██╗██╗   ██╗
+ ██╔════╝██╔══██╗██║██║   ██║
+ ███████╗███████║██║██║   ██║
+ ╚════██║██╔══██║██║╚██╗ ██╔╝
+ ███████║██║  ██║██║ ╚████╔╝
+ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝
+`}
+    </pre>
+
+    <div class="max-w-2xl">
+      <p class="font-terminal text-sm text-[var(--color-terminal-green)]">
+        <span class="text-[var(--color-text-muted)]">$</span> whoami
+      </p>
+      <h1
+        class="mt-2 text-4xl font-bold leading-tight text-[var(--color-text-primary)] md:text-5xl"
+      >
+        Hey, I'm <span class="text-[var(--color-terminal-green)] glow-green"
+          >Saideep</span
+        >
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">
+        I build things — from combat robots to software systems. This is where I
+        write about all of it.
+      </p>
+
+      <div class="mt-8 flex gap-4 font-terminal text-sm">
+        <a
+          href="/blog"
+          class="rounded border border-[var(--color-terminal-green)] px-4 py-2 text-[var(--color-terminal-green)] transition-all hover:bg-[var(--color-terminal-green)]/10"
+        >
+          read blog →
+        </a>
+        <a
+          href="/projects"
+          class="rounded border border-[var(--color-border)] px-4 py-2 text-[var(--color-text-secondary)] transition-all hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
+        >
+          view projects →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Posts -->
+  {
+    recentPosts.length > 0 && (
+      <section class="py-16">
+        <h2 class="mb-8 font-terminal text-sm text-[var(--color-text-muted)]">
+          <span class="text-[var(--color-terminal-green)]">//</span> recent
+          posts
+        </h2>
+        <div class="space-y-6">
+          {recentPosts.map((post) => (
+            <a
+              href={`/blog/${post.id}`}
+              class="group block rounded border border-[var(--color-border)] p-5 transition-all hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)]"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-terminal text-lg text-[var(--color-text-primary)] group-hover:text-[var(--color-terminal-green)]">
+                    {post.data.title}
+                  </h3>
+                  <p class="mt-1 text-sm text-[var(--color-text-secondary)]">
+                    {post.data.description}
+                  </p>
+                </div>
+                <time
+                  class="shrink-0 font-terminal text-xs text-[var(--color-text-muted)]"
+                  datetime={post.data.pubDate.toISOString()}
+                >
+                  {post.data.pubDate.toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </time>
+              </div>
+              <div class="mt-3 flex gap-2">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="font-terminal text-xs text-[var(--color-text-muted)]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+        <a
+          href="/blog"
+          class="mt-6 inline-block font-terminal text-sm text-[var(--color-terminal-green)] hover:underline"
+        >
+          all posts →
+        </a>
+      </section>
+    )
+  }
+
+  <!-- Projects Preview -->
+  {
+    projects.length > 0 && (
+      <section class="py-16">
+        <h2 class="mb-8 font-terminal text-sm text-[var(--color-text-muted)]">
+          <span class="text-[var(--color-terminal-green)]">//</span> projects
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {projects.map((project) => (
+            <div class="rounded border border-[var(--color-border)] p-5 transition-all hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)]">
+              <div class="flex items-center gap-2">
+                <h3 class="font-terminal text-[var(--color-text-primary)]">
+                  {project.data.title}
+                </h3>
+                <span
+                  class:list={[
+                    "rounded px-1.5 py-0.5 font-terminal text-[10px]",
+                    project.data.status === "active"
+                      ? "bg-[var(--color-terminal-green)]/10 text-[var(--color-terminal-green)]"
+                      : project.data.status === "completed"
+                        ? "bg-[var(--color-terminal-blue)]/10 text-[var(--color-terminal-blue)]"
+                        : "bg-[var(--color-text-muted)]/10 text-[var(--color-text-muted)]",
+                  ]}
+                >
+                  {project.data.status}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-[var(--color-text-secondary)]">
+                {project.data.description}
+              </p>
+              <div class="mt-3 flex gap-2">
+                {project.data.tags.slice(0, 3).map((tag) => (
+                  <span class="font-terminal text-xs text-[var(--color-text-muted)]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <a
+          href="/projects"
+          class="mt-6 inline-block font-terminal text-sm text-[var(--color-terminal-green)] hover:underline"
+        >
+          all projects →
+        </a>
+      </section>
+    )
+  }
+</BaseLayout>
