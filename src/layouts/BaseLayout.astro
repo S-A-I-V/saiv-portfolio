@@ -29,18 +29,18 @@ const jsonLd = getJsonLd({
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- Preload fonts -->
+    <!-- Fonts: Geist (sans) + Departure Mono (display) + Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Departure+Mono&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
 
@@ -71,7 +71,7 @@ const jsonLd = getJsonLd({
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body class:list={["crt", className]}>
+  <body class:list={["antialiased flex flex-col min-h-screen", className]}>
     <!-- Vercel Analytics + Speed Insights -->
     <script>
       import { inject } from "@vercel/analytics";
@@ -79,51 +79,67 @@ const jsonLd = getJsonLd({
       inject();
       injectSpeedInsights();
     </script>
-    <nav
-      class="fixed top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-sm"
-    >
-      <div
-        class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3"
-      >
-        <a
-          href="/"
-          class="font-terminal text-lg font-bold text-[var(--color-terminal-green)] glow-green"
-        >
-          ~/saiv
+
+    <!-- Vertical grid lines (decorative, desktop only) -->
+    <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-full max-w-[1200px] pointer-events-none hidden lg:block z-0">
+      <div class="absolute left-0 top-0 bottom-0 w-px bg-[var(--color-grid-divider)]"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-px bg-[var(--color-grid-divider)]"></div>
+    </div>
+
+    <!-- Sticky nav -->
+    <header class="border-b border-[var(--color-grid-divider)] bg-[var(--color-bg)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg)]/60 sticky top-0 z-50">
+      <div class="mx-auto max-w-[1200px] px-4 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center hover:opacity-90 transition-opacity font-[var(--font-display)] text-lg">
+          <span class="text-[var(--color-primary)]">SAIV</span>
         </a>
-        <div class="flex items-center gap-6 font-terminal text-sm">
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="/#about" class="text-sm font-medium font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">About</a>
+          <a href="/#projects" class="text-sm font-medium font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Projects</a>
+          <a href="/#blog" class="text-sm font-medium font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Blog</a>
+          <a href="/contact" class="text-sm font-medium font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-4">
           <a
             href="/blog"
-            class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-terminal-green)]"
-            >blog</a
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium font-[var(--font-display)] tracking-tight transition-colors bg-[var(--color-primary)] text-[var(--color-primary-fg)] shadow hover:opacity-90 h-9 px-4"
           >
-          <a
-            href="/projects"
-            class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-terminal-green)]"
-            >projects</a
-          >
-          <a
-            href="/about"
-            class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-terminal-green)]"
-            >about</a
-          >
-          <a
-            href="/contact"
-            class="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-terminal-green)]"
-            >contact</a
-          >
+            Read Blog →
+          </a>
         </div>
-      </div>
-    </nav>
 
-    <main class="mx-auto max-w-5xl px-6 pt-20 pb-16">
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] p-2"
+          aria-label="Toggle menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden border-t border-[var(--color-grid-divider)] bg-[var(--color-bg)]">
+        <nav class="flex flex-col gap-1 p-4">
+          <a href="/#about" class="text-sm font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] py-2 transition-colors">About</a>
+          <a href="/#projects" class="text-sm font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] py-2 transition-colors">Projects</a>
+          <a href="/#blog" class="text-sm font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] py-2 transition-colors">Blog</a>
+          <a href="/contact" class="text-sm font-[var(--font-display)] text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] py-2 transition-colors">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
       <slot />
     </main>
 
-    <footer
-      class="border-t border-[var(--color-border)] py-8 text-center font-terminal text-xs text-[var(--color-text-muted)]"
-    >
-      <p>&copy; {new Date().getFullYear()} SAIV. All rights reserved.</p>
-    </footer>
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      btn?.addEventListener("click", () => menu?.classList.toggle("hidden"));
+    </script>
   </body>
 </html>

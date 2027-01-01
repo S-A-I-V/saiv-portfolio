@@ -1,54 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/sections/HeroSection";
+import AboutSection from "../components/sections/AboutSection";
+import ProjectsSection from "../components/sections/ProjectsSection";
+import BlogSection from "../components/sections/BlogSection";
+import CTASection from "../components/sections/CTASection";
+import Footer from "../components/sections/Footer";
 ---
 
 <BaseLayout
   title="Home"
-  description="Personal portfolio — projects, blog, and more."
+  description="SAIV — engineer, maker, combat robotics builder. Projects, blog, and more."
 >
-  <!-- Hero Section with ASCII Art -->
-  <section class="flex min-h-[70vh] flex-col justify-center py-16">
-    <pre class="ascii-art mb-8" aria-hidden="true">
-{`
- ███████╗ █████╗ ██╗██╗   ██╗
- ██╔════╝██╔══██╗██║██║   ██║
- ███████╗███████║██║██║   ██║
- ╚════██║██╔══██║██║╚██╗ ██╔╝
- ███████║██║  ██║██║ ╚████╔╝
- ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝
-`}
-    </pre>
-
-    <div class="max-w-2xl">
-      <p class="font-terminal text-sm text-[var(--color-terminal-green)]">
-        <span class="text-[var(--color-text-muted)]">$</span> whoami
-      </p>
-      <h1
-        class="mt-2 text-4xl font-bold leading-tight text-[var(--color-text-primary)] md:text-5xl"
-      >
-        Hey, I'm <span class="text-[var(--color-terminal-green)] glow-green"
-          >Saideep</span
-        >
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">
-        I build things — from combat robots to software systems. This is where I
-        write about all of it.
-      </p>
-
-      <div class="mt-8 flex gap-4 font-terminal text-sm">
-        <a
-          href="/blog"
-          class="rounded border border-[var(--color-terminal-green)] px-4 py-2 text-[var(--color-terminal-green)] transition-all hover:bg-[var(--color-terminal-green)]/10"
-        >
-          read blog →
-        </a>
-        <a
-          href="/projects"
-          class="rounded border border-[var(--color-border)] px-4 py-2 text-[var(--color-text-secondary)] transition-all hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
-        >
-          view projects →
-        </a>
-      </div>
-    </div>
-  </section>
+  <HeroSection client:load />
+  <AboutSection client:visible />
+  <ProjectsSection client:visible />
+  <BlogSection client:visible />
+  <CTASection client:visible />
+  <Footer client:visible />
 </BaseLayout>
