@@ -39,7 +39,7 @@ export default function ProjectsSection() {
             <TypewriterText
               text="Things I've built"
               as="h2"
-              className="text-4xl md:text-5xl font-bold tracking-tight"
+              className="text-4xl md:text-5xl font-bold tracking-tight font-display"
             />
           </div>
           <WordReveal

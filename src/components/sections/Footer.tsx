@@ -1,8 +1,14 @@
+import TopographyBackground from "../ui/TopographyBackground";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-[var(--color-grid-divider)]">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <footer className="border-t border-[var(--color-grid-divider)] relative overflow-hidden">
+      {/* Topography covers the entire footer — full width, links + copyright */}
+      <TopographyBackground />
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-8">
+        {/* Links grid */}
+        <div className="py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <h3 className="font-[var(--font-display)] text-lg mb-2">
@@ -53,7 +59,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[var(--color-grid-divider)] mt-8 pt-8 text-center">
+        {/* Copyright */}
+        <div className="border-t border-[var(--color-grid-divider)] py-8 text-center">
           <p className="text-xs text-[var(--color-muted-foreground)]/60">
             &copy; {new Date().getFullYear()} SAIV. All rights reserved.
           </p>

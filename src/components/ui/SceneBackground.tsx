@@ -4,7 +4,7 @@ import { lazy, Suspense, Component, type ReactNode, type ErrorInfo } from "react
  * Available scene IDs for the switchable hero background.
  */
 export const SCENES = {
-  fluid: { label: "Fluid Field (default)", lib: "built-in" },
+  fluid: { label: "ASCII Grid (default)", lib: "built-in" },
   sharks: { label: "Shark Tank", lib: "ascii-things" },
   lagoon: { label: "Night Reef Lagoon", lib: "ascii-things" },
 } as const;

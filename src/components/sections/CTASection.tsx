@@ -15,7 +15,7 @@ export default function CTASection() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] text-center py-20 md:py-28 px-6 md:px-8">
         <ScrollReveal>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--color-foreground)] mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight font-display text-[var(--color-foreground)] mb-6">
             Want to get in touch?
           </h2>
           <p className="text-lg text-[var(--color-muted-foreground)] max-w-xl mx-auto mb-10">

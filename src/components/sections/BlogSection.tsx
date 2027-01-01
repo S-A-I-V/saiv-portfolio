@@ -71,7 +71,7 @@ export default function BlogSection() {
           <div className="mt-4 mb-4">
             <TypewriterText
               text="Words & write-ups"
-              className="text-4xl md:text-5xl font-bold tracking-tight"
+              className="text-4xl md:text-5xl font-bold tracking-tight font-display"
             />
           </div>
           <WordReveal

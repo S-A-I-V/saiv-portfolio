@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource/departure-mono";
+@import "../components/Waves.css";
+@import "../components/GradientASCII.css";
+@import "../components/Topography.css";
 
 /* ─── Design Tokens (exact ASCII Motion color scheme) ─── */
 @theme {
