@@ -70,11 +70,15 @@ const jsonLd = getJsonLd({
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={jsonLd} />
-
-    <!-- Umami Analytics (replace data-website-id when deployed) -->
-    <!-- <script defer src="https://analytics.saiv.dev/script.js" data-website-id="YOUR_WEBSITE_ID"></script> -->
   </head>
   <body class:list={["crt", className]}>
+    <!-- Vercel Analytics + Speed Insights -->
+    <script>
+      import { inject } from "@vercel/analytics";
+      import { injectSpeedInsights } from "@vercel/speed-insights";
+      inject();
+      injectSpeedInsights();
+    </script>
     <nav
       class="fixed top-0 z-50 w-full border-b border-[var(--color-border)] bg-[var(--color-bg)]/90 backdrop-blur-sm"
     >

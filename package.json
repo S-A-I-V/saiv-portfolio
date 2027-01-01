@@ -17,6 +17,8 @@
     "@astrojs/tailwind": "^6.0.2",
     "@astrojs/vercel": "8.2.11",
     "@tailwindcss/vite": "^4.1.10",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^5.10.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
