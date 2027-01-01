@@ -1,0 +1,10 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdminCMS from "../../components/AdminCMS";
+---
+
+<BaseLayout title="Admin" description="Blog editor — admin only.">
+  <AdminCMS client:only="react" />
+</BaseLayout>
