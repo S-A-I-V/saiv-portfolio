@@ -7,10 +7,10 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <h3 className="font-[var(--font-display)] text-lg mb-2">
               <span className="text-[var(--color-primary)]">SAIV</span>
+              <span className="text-[var(--color-foreground)]"> Portfolio</span>
             </h3>
-            <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-              Engineer, maker, builder. Writing about software, robots, and
-              electronics.
+            <p className="text-sm text-[var(--color-muted-foreground)] leading-relaxed">
+              Engineer, maker, builder. Writing about software, robots, and electronics.
             </p>
           </div>
 
@@ -18,9 +18,9 @@ export default function Footer() {
           <div>
             <h4 className="font-[var(--font-display)] text-sm font-semibold mb-3">Pages</h4>
             <nav className="flex flex-col gap-2">
-              <a href="/blog" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Blog</a>
-              <a href="/projects" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Projects</a>
-              <a href="/about" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">About</a>
+              <a href="/blog" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">Blog</a>
+              <a href="/projects" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">Projects</a>
+              <a href="/about" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">About</a>
             </nav>
           </div>
 
@@ -28,9 +28,9 @@ export default function Footer() {
           <div>
             <h4 className="font-[var(--font-display)] text-sm font-semibold mb-3">More</h4>
             <nav className="flex flex-col gap-2">
-              <a href="/contact" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Contact</a>
-              <a href="/admin" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">Admin</a>
-              <a href="/rss.xml" className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-primary)] transition-colors">RSS</a>
+              <a href="/contact" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">Contact</a>
+              <a href="/admin" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">Admin</a>
+              <a href="/rss.xml" className="text-sm text-[var(--color-muted-foreground)] hover:text-[var(--color-primary)] transition-colors">RSS</a>
             </nav>
           </div>
 
@@ -38,12 +38,11 @@ export default function Footer() {
           <div>
             <h4 className="font-[var(--font-display)] text-sm font-semibold mb-3">Connect</h4>
             <div className="flex items-center gap-3">
-              {/* GitHub */}
               <a
                 href="https://github.com/S-A-I-V"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors"
+                className="text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] transition-colors"
                 aria-label="GitHub"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -55,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-[var(--color-grid-divider)] mt-8 pt-8 text-center">
-          <p className="text-xs text-[var(--color-fg-dim)]">
+          <p className="text-xs text-[var(--color-muted-foreground)]/60">
             &copy; {new Date().getFullYear()} SAIV. All rights reserved.
           </p>
         </div>

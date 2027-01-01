@@ -1,43 +1,47 @@
 @import "tailwindcss";
+@import "@fontsource/departure-mono";
 
-/* ─── Design Tokens ─── */
+/* ─── Design Tokens (exact ASCII Motion color scheme) ─── */
 @theme {
   /* Surfaces */
-  --color-bg: #0a0a0a;
-  --color-bg-card: #0a0a0a;
-  --color-bg-muted: #262626;
-  --color-bg-accent: #262626;
+  --color-background: hsl(0 0% 3.9%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-card: hsl(0 0% 3.9%);
+  --color-card-foreground: hsl(0 0% 98%);
+  --color-muted: hsl(0 0% 14.9%);
+  --color-muted-foreground: hsl(0 0% 63.9%);
+  --color-accent: hsl(0 0% 14.9%);
+  --color-accent-foreground: hsl(0 0% 98%);
+  --color-secondary: hsl(0 0% 14.9%);
+  --color-secondary-foreground: hsl(0 0% 98%);
 
   /* Brand */
-  --color-primary: #8e48ff;
-  --color-primary-fg: #0a0a0a;
+  --color-primary: hsl(270 91% 75%);
+  --color-primary-foreground: hsl(0 0% 9%);
   --color-accent-teal: #2dd4bf;
 
-  /* Text */
-  --color-fg: #fafafa;
-  --color-fg-muted: #a3a3a3;
-  --color-fg-dim: #666666;
-
   /* Borders */
-  --color-border: #1f1f1f;
-  --color-border-hover: #333333;
+  --color-border: hsl(0 0% 14.9%);
+  --color-ring: hsl(270 91% 75%);
   --color-grid-divider: hsl(0 0% 12%);
 
-  /* Legacy terminal colors (for admin/CMS) */
-  --color-terminal-green: #00ff41;
-  --color-terminal-amber: #ffb000;
-
   /* Typography */
-  --font-display: "Departure Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Departure Mono", var(--font-geist-mono), monospace;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Radius */
+  --radius: 0.5rem;
 }
 
 /* ─── Base ─── */
 html {
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-  font-family: var(--font-sans);
+  --font-geist-sans: "Geist", "Geist Fallback";
+  --font-geist-mono: "Geist Mono", "Geist Mono Fallback";
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-geist-mono), monospace;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -52,26 +56,22 @@ body {
 
 /* ─── Selection ─── */
 ::selection {
-  background-color: rgba(142, 72, 255, 0.25);
-  color: #fafafa;
+  background-color: hsl(270 91% 75% / 0.25);
+  color: var(--color-foreground);
 }
 
 /* ─── Scrollbar ─── */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-hover);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-fg-dim);
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-background); }
+::-webkit-scrollbar-thumb { background: hsl(0 0% 20%); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(0 0% 40%); }
+
+/* ─── Utility classes (inside @layer so Tailwind 4 doesn't purge) ─── */
+@layer base {
+  .font-display {
+    font-family: "Departure Mono", var(--font-geist-mono), monospace !important;
+  }
 }
 
 /* ─── View Transitions ─── */
-@view-transition {
-  navigation: auto;
-}
+@view-transition { navigation: auto; }

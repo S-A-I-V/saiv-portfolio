@@ -1,15 +1,17 @@
 import { useRef, useEffect, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Props {
   text: string;
-  /** Tag to render — defaults to h2 */
   as?: "h1" | "h2" | "h3" | "span";
   className?: string;
 }
 
 /**
- * Reveals heading text character-by-character on scroll,
- * matching ASCII Motion's staggered letter animation.
+ * Reveals heading text character-by-character, triggered by GSAP ScrollTrigger.
  */
 export default function TypewriterText({ text, as: Tag = "h2", className = "" }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -19,29 +21,25 @@ export default function TypewriterText({ text, as: Tag = "h2", className = "" }:
     const el = containerRef.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let i = 0;
-          const interval = setInterval(() => {
-            i++;
-            setRevealed(i);
-            if (i >= text.length) clearInterval(interval);
-          }, 35);
-          observer.disconnect();
-          return () => clearInterval(interval);
-        }
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      start: "top 85%",
+      once: true,
+      onEnter: () => {
+        let i = 0;
+        const interval = setInterval(() => {
+          i++;
+          setRevealed(i);
+          if (i >= text.length) clearInterval(interval);
+        }, 30);
       },
-      { threshold: 0.3 },
-    );
+    });
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    return () => trigger.kill();
   }, [text]);
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Invisible spacer so layout doesn't shift */}
       <Tag className={`${className} invisible select-none`} aria-hidden="true">
         {text}
       </Tag>
@@ -49,7 +47,7 @@ export default function TypewriterText({ text, as: Tag = "h2", className = "" }:
         {text.split("").map((char, i) => (
           <span
             key={i}
-            className={`transition-colors duration-150 ${i < revealed ? "text-[var(--color-fg)]" : "text-transparent"}`}
+            className={`transition-colors duration-150 ${i < revealed ? "text-[var(--color-foreground)]" : "text-transparent"}`}
           >
             {char}
           </span>

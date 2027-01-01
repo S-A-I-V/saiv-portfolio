@@ -1,14 +1,22 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || "";
 
-// Client-side (public, respects RLS)
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Client-side (public, respects RLS) — lazy so missing env doesn't crash build
+let _client: SupabaseClient | null = null;
+export function getSupabase() {
+  if (!supabaseUrl || !supabaseAnonKey) return null;
+  if (!_client) _client = createClient(supabaseUrl, supabaseAnonKey);
+  return _client;
+}
+// Backward compat — throws if env is missing (runtime routes only)
+export const supabase = supabaseUrl ? createClient(supabaseUrl, supabaseAnonKey) : (null as unknown as SupabaseClient);
 
 // Server-side (admin, bypasses RLS)
 export function getAdminClient() {
-  const serviceRoleKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceRoleKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  if (!supabaseUrl || !serviceRoleKey) return null;
   return createClient(supabaseUrl, serviceRoleKey);
 }
 

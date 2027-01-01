@@ -6,13 +6,34 @@ import ProjectsSection from "../components/sections/ProjectsSection";
 import BlogSection from "../components/sections/BlogSection";
 import CTASection from "../components/sections/CTASection";
 import Footer from "../components/sections/Footer";
+
+const isDev = import.meta.env.DEV;
+
+// In production, read hero scene from Supabase; in dev, the toolbar handles it
+let heroScene = "fluid";
+if (!isDev) {
+  try {
+    const url = import.meta.env.PUBLIC_SUPABASE_URL;
+    const key = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (url && key) {
+      const { createClient } = await import("@supabase/supabase-js");
+      const supabase = createClient(url, key);
+      const { data } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "hero_scene")
+        .single();
+      if (data?.value) heroScene = data.value;
+    }
+  } catch { /* default */ }
+}
 ---
 
 <BaseLayout
   title="Home"
   description="SAIV — engineer, maker, combat robotics builder. Projects, blog, and more."
 >
-  <HeroSection client:load />
+  <HeroSection client:load sceneId={heroScene} devMode={isDev} />
   <AboutSection client:visible />
   <ProjectsSection client:visible />
   <BlogSection client:visible />

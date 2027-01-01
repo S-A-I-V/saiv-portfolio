@@ -1,4 +1,8 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Props {
   text: string;
@@ -6,46 +10,43 @@ interface Props {
 }
 
 /**
- * Fades in text word-by-word on scroll — matches ASCII Motion's
- * staggered subtitle reveal.
+ * Fades in text word-by-word, each word staggered via GSAP ScrollTrigger.
  */
 export default function WordReveal({ text, className = "" }: Props) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const [revealed, setRevealed] = useState(0);
   const words = text.split(" ");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const spans = el.querySelectorAll("span");
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let i = 0;
-          const interval = setInterval(() => {
-            i++;
-            setRevealed(i);
-            if (i >= words.length) clearInterval(interval);
-          }, 50);
-          observer.disconnect();
-          return () => clearInterval(interval);
-        }
+    gsap.set(spans, { opacity: 0, y: 8 });
+
+    const tween = gsap.to(spans, {
+      opacity: 1,
+      y: 0,
+      duration: 0.4,
+      stagger: 0.04,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: el,
+        start: "top 85%",
+        toggleActions: "play none none none",
       },
-      { threshold: 0.3 },
-    );
+    });
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [words.length]);
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
 
   return (
     <p ref={ref} className={className}>
       {words.map((word, i) => (
-        <span
-          key={i}
-          className={`inline transition-opacity duration-150 ease-out ${i < revealed ? "opacity-100" : "opacity-0"}`}
-        >
-          {word}{" "}
+        <span key={i} className="inline-block mr-[0.3em]">
+          {word}
         </span>
       ))}
     </p>

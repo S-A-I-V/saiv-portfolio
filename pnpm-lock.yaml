@@ -20,6 +20,9 @@ importers:
       '@astrojs/vercel':
         specifier: 8.2.11
         version: 8.2.11(astro@5.18.2(@types/node@26.6.12)(@vercel/functions@2.2.13)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(typescript@5.9.3)(yaml@2.9.1))(react@19.3.1)(rollup@4.71.1)
+      '@fontsource/departure-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@supabase/supabase-js':
         specifier: ^2.121.0
         version: 2.121.0
@@ -53,9 +56,18 @@ importers:
       '@vercel/speed-insights':
         specifier: ^2.1.1
         version: 2.1.1(react@19.3.1)
+      ascii-things:
+        specifier: ^1.1.1
+        version: 1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       astro:
         specifier: ^5.10.0
         version: 5.18.2(@types/node@26.6.12)(@vercel/functions@2.2.13)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(typescript@5.9.3)(yaml@2.9.1)
+      clsx:
+        specifier: ^2.1.1
+        version: 2.1.1
+      gsap:
+        specifier: ^3.15.1
+        version: 3.15.1
       lowlight:
         specifier: ^3.3.0
         version: 3.3.0
@@ -68,6 +80,9 @@ importers:
       resend:
         specifier: ^6.51.3
         version: 6.51.3
+      tailwind-merge:
+        specifier: ^3.7.3
+        version: 3.7.3
       tailwindcss:
         specifier: ^4.1.10
         version: 4.3.5
@@ -534,6 +549,9 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource/departure-mono@6.0.2':
+    resolution: {integrity: sha512-815FFru1TFpqlEgc2G3PDKzmhZL0pS23G4xTLN2YC7awPBfxGiscovgeU56P1hXTC04i7FVLwGHQKq71Nkyk8w==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1417,6 +1435,21 @@ packages:
   array-iterate@2.0.1:
     resolution: {integrity: sha512-I1jXZMjAgCMmxT4qxXfPXa6SthSoE8h6gkSI9BGGNv8mP8G/v0blc+qFnZu6K42vTOiuME596QaLO0TP3Lk0xg==}
 
+  ascii-things@1.1.1:
+    resolution: {integrity: sha512-vkoXeP9RM1NKb86kUIo/5d7POsmEmVQMycNFS6/Th0IKQo/npvniWGTLJ3TLPpVoirkSweW5UJuHdMmslIbceg==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+      vue: '>=3.3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      vue:
+        optional: true
+
   astro@5.18.2:
     resolution: {integrity: sha512-TnFwLnAXty5MXKPDGuKXqK4AMBXG+FH6RUdK7Oyc3gyfNoFIthT+4eRbzOK43bdRlLaZuxgciDSjgtggZ3OtGQ==}
     engines: {node: 18.20.8 || ^20.3.0 || >=22.0.0, npm: '>=9.6.5', pnpm: '>=7.1.0'}
@@ -1762,6 +1795,9 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  gsap@3.15.1:
+    resolution: {integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==}
 
   h3@1.15.11:
     resolution: {integrity: sha512-L3THSe2MPeBwgIZVSH5zLdBBU90TOxarvhK9d04IDY2AmVS8j2Jz2LIWtwsGOU3lu2I5jCN7FNvVfY2+XyF+mg==}
@@ -2505,6 +2541,9 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
+
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
@@ -3230,6 +3269,8 @@ snapshots:
 
   '@floating-ui/utils@0.2.13':
     optional: true
+
+  '@fontsource/departure-mono@6.0.2': {}
 
   '@img/colour@1.1.0':
     optional: true
@@ -3959,6 +4000,11 @@ snapshots:
 
   array-iterate@2.0.1: {}
 
+  ascii-things@1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
   astro@5.18.2(@types/node@26.6.12)(@vercel/functions@2.2.13)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.71.1)(typescript@5.9.3)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler': 2.13.1
@@ -4390,6 +4436,8 @@ snapshots:
       path-scurry: 1.11.1
 
   graceful-fs@4.2.12: {}
+
+  gsap@3.15.1: {}
 
   h3@1.15.11:
     dependencies:
@@ -5440,6 +5488,8 @@ snapshots:
       csso: 5.0.5
       picocolors: 1.1.1
       sax: 1.6.1
+
+  tailwind-merge@3.7.3: {}
 
   tailwindcss@4.3.5: {}
 

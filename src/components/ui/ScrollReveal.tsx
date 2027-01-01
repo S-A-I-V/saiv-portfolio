@@ -1,47 +1,61 @@
-import { useRef, useEffect, useState, type ReactNode } from "react";
+import { useRef, useEffect, type ReactNode } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface Props {
   children: ReactNode;
-  /** Delay in ms before starting the transition after intersection */
   delay?: number;
+  /** Distance to travel upward in px */
+  y?: number;
+  /** Scrub: tie animation progress to scroll position (0-1 = seconds of smoothing) */
+  scrub?: boolean | number;
   className?: string;
 }
 
 /**
- * Wraps children in an element that fades + slides up on scroll.
- * Uses IntersectionObserver — fires once.
+ * GSAP ScrollTrigger reveal — fades + slides children up when they enter the viewport.
+ * Replaces the old IntersectionObserver version with smoother, scroll-coupled motion.
  */
-export default function ScrollReveal({ children, delay = 0, className = "" }: Props) {
+export default function ScrollReveal({
+  children,
+  delay = 0,
+  y = 30,
+  scrub = false,
+  className = "",
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (delay) {
-            setTimeout(() => setVisible(true), delay);
-          } else {
-            setVisible(true);
-          }
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
+    gsap.set(el, { opacity: 0, y });
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [delay]);
+    const tween = gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      delay,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: el,
+        start: "top 88%",
+        end: "top 60%",
+        toggleActions: "play none none none",
+        ...(scrub ? { scrub: typeof scrub === "number" ? scrub : 0.6 } : {}),
+      },
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [delay, y, scrub]);
 
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-700 ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"} ${className}`}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
