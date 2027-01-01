@@ -45,11 +45,11 @@ export default function PixelTitle({ text }: Props) {
     ctx.fillStyle = "rgba(45, 212, 191, 0.72)";
     ctx.fillText(upper, cx + 4, cy + 4);
 
-    // Purple gradient fill (top-darker → bottom-lighter, matching sampled colors)
+    // Gold gradient fill (top-darker to bottom-lighter)
     const grad = ctx.createLinearGradient(0, 0, 0, textH);
-    grad.addColorStop(0, "rgb(168, 86, 245)");
-    grad.addColorStop(0.5, "rgb(180, 110, 248)");
-    grad.addColorStop(1, "rgb(197, 141, 251)");
+    grad.addColorStop(0, "rgb(180, 120, 20)");
+    grad.addColorStop(0.5, "rgb(220, 160, 30)");
+    grad.addColorStop(1, "rgb(245, 190, 60)");
     ctx.fillStyle = grad;
     ctx.fillText(upper, cx, cy);
   }, [text]);

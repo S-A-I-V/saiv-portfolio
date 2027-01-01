@@ -13,7 +13,7 @@ import ScrollReveal from "../ui/ScrollReveal";
 const HIGHLIGHTS = [
   {
     title: "Build Logs",
-    description: "Step-by-step documentation of hardware builds, from concept to competition.",
+    description: "Hardware build documentation, concept through competition.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
@@ -22,7 +22,7 @@ const HIGHLIGHTS = [
   },
   {
     title: "Technical Deep-Dives",
-    description: "Architecture decisions, debugging war stories, and lessons learned building software at scale.",
+    description: "Architecture decisions, debugging stories, and what I learned building software.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
@@ -31,7 +31,7 @@ const HIGHLIGHTS = [
   },
   {
     title: "Competition Reports",
-    description: "Match recaps, strategy breakdowns, and lessons from combat robotics events.",
+    description: "Match recaps, strategy breakdowns, and notes from combat robotics events.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M18.75 4.236c.982.143 1.954.317 2.916.52A6.003 6.003 0 0016.27 9.728M18.75 4.236V4.5c0 2.108-.966 3.99-2.48 5.228m0 0a6.003 6.003 0 01-5.54 0" />
@@ -58,13 +58,13 @@ const LINKS = [
 
 export default function BlogSection() {
   return (
-    <section id="blog" className="relative scroll-mt-8">
+    <section id="blog" className="relative scroll-mt-8 mb-16">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px]">
         <div className="h-px bg-[var(--color-grid-divider)]" />
       </div>
 
       <div className="relative mx-auto max-w-[1200px]">
-        <div className="text-center pt-16 pb-16 px-6 md:px-8">
+        <div className="text-center pt-8 pb-8 px-6 md:px-8">
           <ScrollReveal>
             <SectionBadge label="Blog & Connect" />
           </ScrollReveal>
@@ -75,7 +75,7 @@ export default function BlogSection() {
             />
           </div>
           <WordReveal
-            text="Build logs, technical deep-dives, field reports from competitions, and thoughts on engineering."
+            text="Build logs, technical write-ups, competition field reports, and notes on engineering."
             className="text-lg text-[var(--color-muted-foreground)] max-w-2xl mx-auto"
           />
         </div>

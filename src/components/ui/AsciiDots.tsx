@@ -16,7 +16,7 @@ const CHARS = ' .·:+×*#%@';
  */
 export default function AsciiDots({
   backgroundColor = 'transparent',
-  dotColor = '#bf85f9',
+  dotColor = '#f59e0b',
   gridSpacing = 16,
   animationSpeed = 0.005,
   removeWaveLine = true,

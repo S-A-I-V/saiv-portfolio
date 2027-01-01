@@ -24,7 +24,7 @@ function makeBrush(phase = 0): BrushState {
 }
 
 export function AsciiField({
-  colors = ["#7c3aed", "#a855f7", "#e9d5ff"],
+  colors = ["#b45309", "#f59e0b", "#fde68a"],
   characters = " .:-+x*#%@",
   cell = 10,
   wander = true,

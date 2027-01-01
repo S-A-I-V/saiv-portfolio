@@ -35,7 +35,7 @@ export default function DevToolbar({ onSceneChange }: { onSceneChange: (id: Scen
         onClick={() => setOpen(!open)}
         style={{
           width: 40, height: 40, borderRadius: "50%",
-          background: "hsl(270 91% 75%)", color: "#000", border: "none",
+          background: "hsl(38 92% 50%)", color: "#000", border: "none",
           cursor: "pointer", fontWeight: 700, fontSize: 16,
           boxShadow: "0 2px 12px rgba(142,72,255,0.4)",
         }}
@@ -65,7 +65,7 @@ export default function DevToolbar({ onSceneChange }: { onSceneChange: (id: Scen
                 padding: "8px 10px", marginBottom: 2, borderRadius: 6, border: "none",
                 cursor: "pointer", transition: "background 0.15s",
                 background: current === id ? "hsl(270 91% 75% / 0.15)" : "transparent",
-                color: current === id ? "hsl(270 91% 75%)" : "#aaa",
+                color: current === id ? "hsl(38 92% 50%)" : "#aaa",
               }}
             >
               <span>{label}</span>

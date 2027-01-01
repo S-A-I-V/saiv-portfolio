@@ -17,7 +17,7 @@ const CHARS = ["·", "+", "×", "*", "#", "%", "@", ":", ";", "=", "─", "│",
 
 // Purple accent palette for dark mode
 const ACCENTS = {
-  primary: "191,133,249",   // hsl(270 91% 75%)
+  primary: "245,158,11",   // hsl(38 92% 50%)
   teal: "45,212,191",       // accent-teal
   muted: "100,90,130",      // purple-tinted gray
 };

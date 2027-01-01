@@ -14,7 +14,7 @@ const FEATURES: Feature[] = [
   {
     title: "Combat Robotics",
     description:
-      "Designing and building combat robots for competition — from CAD and fabrication to weapon systems, drive electronics, and arena strategy. Full build logs and competition recaps.",
+      "I design and build combat robots for competition. CAD, fabrication, weapon systems, drive electronics, arena strategy. Build logs and competition recaps.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -24,7 +24,7 @@ const FEATURES: Feature[] = [
   {
     title: "Software Engineering",
     description:
-      "Full-stack development, distributed systems, cloud infrastructure at scale. Writing about architecture decisions, debugging war stories, and the craft of building reliable software.",
+      "Full-stack development, distributed systems, cloud infrastructure. Architecture decisions, debugging war stories, and how reliable software gets built.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
@@ -34,7 +34,7 @@ const FEATURES: Feature[] = [
   {
     title: "Drones & FPV",
     description:
-      "Custom-built drones, FPV freestyle flying, aerial electronics, and autonomous systems. Build guides, tuning tips, and field footage.",
+      "Custom-built drones, FPV freestyle, aerial electronics, autonomous systems. Build guides, tuning tips, field footage.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M6 12 3.269 3.126A59.768 59.768 0 0 1 21.485 12 59.77 59.77 0 0 1 3.27 20.876L5.999 12Zm0 0h7.5" />
@@ -44,7 +44,7 @@ const FEATURES: Feature[] = [
   {
     title: "Electronics & Embedded",
     description:
-      "PCB design, microcontrollers, sensor systems, and hardware prototyping. From breadboard to production — the full embedded development cycle.",
+      "PCB design, microcontrollers, sensor systems, hardware prototyping. Breadboard to production.",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
@@ -66,7 +66,7 @@ export default function AboutSection() {
 
       <div className="relative mx-auto max-w-[1200px]">
         {/* Section header */}
-        <div className="text-center pt-16 pb-16 px-6 md:px-8">
+        <div className="text-center pt-8 pb-8 px-6 md:px-8">
           <ScrollReveal>
             <SectionBadge label="About" />
           </ScrollReveal>
@@ -84,57 +84,59 @@ export default function AboutSection() {
 
         <div className="border-t border-[var(--color-grid-divider)]" />
 
-        {/* 70/30 tabbed layout — matches ASCII Motion's feature showcase */}
-        <div className="hidden lg:grid lg:grid-cols-[70fr_30fr]">
-          {/* Left: showcase area */}
+        {/* 70/30 tabbed layout — matches ASCII Motion screenshot */}
+        <div className="hidden lg:grid lg:grid-cols-[70fr_30fr]" style={{ minHeight: "500px" }}>
+          {/* Left: showcase image + title/desc below */}
           <div className="flex flex-col">
-            <div className="relative w-full pb-[56.25%] bg-[var(--color-muted)]/30 overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center p-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center mx-auto mb-4">
-                    {feat.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{feat.title}</h3>
-                  <p className="text-[var(--color-muted-foreground)] leading-relaxed max-w-lg">
-                    {feat.description}
-                  </p>
+            {/* Image area with gold glow border — fixed height */}
+            <div className="relative h-[440px] bg-[var(--color-muted)]/20 overflow-hidden border border-[var(--color-primary)]/20" style={{ boxShadow: "0 0 40px rgba(245,158,11,0.08), inset 0 0 40px rgba(245,158,11,0.03)" }}>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center">
+                  {feat.icon}
                 </div>
+              </div>
+            </div>
+            {/* Title + description + nav arrows on same row */}
+            <div className="px-0 py-6 flex items-start justify-between gap-4 h-[180px]">
+              <div className="flex-1">
+                <h3 className="text-xl font-semibold font-display mb-3">{feat.title}</h3>
+                <p className="text-[var(--color-muted-foreground)] leading-relaxed max-w-2xl">
+                  {feat.description}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 pt-1">
+                <button
+                  onClick={() => setActive(Math.max(0, active - 1))}
+                  disabled={active === 0}
+                  className={`rounded-full w-10 h-10 flex items-center justify-center transition-all ${active === 0 ? "text-[var(--color-muted-foreground)]/40 cursor-not-allowed" : "text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] cursor-pointer"}`}
+                  aria-label="Previous"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button
+                  onClick={() => setActive(Math.min(FEATURES.length - 1, active + 1))}
+                  disabled={active === FEATURES.length - 1}
+                  className={`rounded-full w-10 h-10 flex items-center justify-center transition-all ${active === FEATURES.length - 1 ? "text-[var(--color-muted-foreground)]/40 cursor-not-allowed" : "text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] cursor-pointer"}`}
+                  aria-label="Next"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Right: tab buttons */}
+          {/* Right: tab buttons + nav arrows at bottom */}
           <div className="flex flex-col border-l border-[var(--color-grid-divider)]">
-            {/* Nav arrows */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--color-grid-divider)]">
-              <button
-                onClick={() => setActive(Math.max(0, active - 1))}
-                disabled={active === 0}
-                className={`rounded-full w-10 h-10 flex items-center justify-center transition-all ${active === 0 ? "text-[var(--color-muted-foreground)]/40 cursor-not-allowed" : "text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] cursor-pointer"}`}
-                aria-label="Previous"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                onClick={() => setActive(Math.min(FEATURES.length - 1, active + 1))}
-                disabled={active === FEATURES.length - 1}
-                className={`rounded-full w-10 h-10 flex items-center justify-center transition-all ${active === FEATURES.length - 1 ? "text-[var(--color-muted-foreground)]/40 cursor-not-allowed" : "text-[var(--color-muted-foreground)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-muted)] cursor-pointer"}`}
-                aria-label="Next"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
             {/* Tab buttons */}
             {FEATURES.map((f, i) => (
               <button
                 key={f.title}
                 onClick={() => setActive(i)}
-                className={`w-full text-left px-6 py-4 transition-colors border-b border-[var(--color-grid-divider)] font-[var(--font-display)] text-sm ${
+                className={`w-full text-left px-6 py-4 transition-colors border-b border-[var(--color-grid-divider)] font-display text-sm ${
                   i === active
                     ? "bg-[var(--color-muted)] text-[var(--color-foreground)] font-medium"
                     : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)]/50 hover:text-[var(--color-foreground)]"

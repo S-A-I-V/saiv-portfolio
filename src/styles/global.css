@@ -3,6 +3,7 @@
 @import "../components/Waves.css";
 @import "../components/GradientASCII.css";
 @import "../components/Topography.css";
+@import "../components/SpecularButton.css";
 
 /* ─── Design Tokens (exact ASCII Motion color scheme) ─── */
 @theme {
@@ -19,13 +20,13 @@
   --color-secondary-foreground: hsl(0 0% 98%);
 
   /* Brand */
-  --color-primary: hsl(270 91% 75%);
-  --color-primary-foreground: hsl(0 0% 9%);
+  --color-primary: hsl(38 92% 50%);
+  --color-primary-foreground: hsl(0 0% 3%);
   --color-accent-teal: #2dd4bf;
 
   /* Borders */
   --color-border: hsl(0 0% 14.9%);
-  --color-ring: hsl(270 91% 75%);
+  --color-ring: hsl(38 92% 50%);
   --color-grid-divider: hsl(0 0% 12%);
 
   /* Typography */
@@ -59,7 +60,7 @@ body {
 
 /* ─── Selection ─── */
 ::selection {
-  background-color: hsl(270 91% 75% / 0.25);
+  background-color: hsl(38 92% 50% / 0.25);
   color: var(--color-foreground);
 }
 

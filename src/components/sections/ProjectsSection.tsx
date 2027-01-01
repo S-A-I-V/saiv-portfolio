@@ -2,7 +2,7 @@ import SectionBadge from "../ui/SectionBadge";
 import TypewriterText from "../ui/TypewriterText";
 import WordReveal from "../ui/WordReveal";
 import ScrollReveal from "../ui/ScrollReveal";
-import Button from "../ui/Button";
+import SpecularButton from "../SpecularButton.jsx";
 
 interface Project {
   title: string;
@@ -16,11 +16,6 @@ const PROJECTS: Project[] = [
   { title: "Combat Robot Build", tags: ["#robotics", "#build-log"], date: "Coming soon", views: 0, likes: 0 },
   { title: "FPV Racing Drone", tags: ["#drones", "#fpv"], date: "Coming soon", views: 0, likes: 0 },
   { title: "Portfolio Site", tags: ["#web", "#astro"], date: "Jan 2027", views: 0, likes: 0 },
-  { title: "PCB Designs", tags: ["#electronics", "#pcb"], date: "Coming soon", views: 0, likes: 0 },
-  { title: "Home Automation", tags: ["#iot", "#embedded"], date: "Coming soon", views: 0, likes: 0 },
-  { title: "CLI Tools", tags: ["#software", "#rust"], date: "Coming soon", views: 0, likes: 0 },
-  { title: "Sensor Network", tags: ["#electronics", "#iot"], date: "Coming soon", views: 0, likes: 0 },
-  { title: "RC Controller", tags: ["#embedded", "#radio"], date: "Coming soon", views: 0, likes: 0 },
 ];
 
 export default function ProjectsSection() {
@@ -31,7 +26,7 @@ export default function ProjectsSection() {
       </div>
 
       <div className="relative mx-auto max-w-[1200px]">
-        <div className="text-center pt-16 pb-16 px-6 md:px-8">
+        <div className="text-center pt-8 pb-8 px-6 md:px-8">
           <ScrollReveal>
             <SectionBadge label="Projects" />
           </ScrollReveal>
@@ -43,7 +38,7 @@ export default function ProjectsSection() {
             />
           </div>
           <WordReveal
-            text="From combat robots to software systems — a collection of projects across hardware, software, and everything in between."
+            text="Combat robots, software systems, hardware, and everything between them."
             className="text-lg text-[var(--color-muted-foreground)] max-w-2xl mx-auto"
           />
         </div>
@@ -51,14 +46,14 @@ export default function ProjectsSection() {
         <div className="border-t border-[var(--color-grid-divider)]" />
 
         {/* Gallery grid — seamless borders matching ASCII Motion's community section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((p) => (
             <div
               key={p.title}
               className="group flex flex-col overflow-hidden transition-all hover:bg-[var(--color-muted)]/30 border-b border-r border-[var(--color-grid-divider)]"
             >
               {/* Thumbnail area */}
-              <div className="relative aspect-square overflow-hidden bg-[var(--color-muted)]/30 flex items-center justify-center">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-muted)]/30 flex items-center justify-center">
                 <span className="text-5xl font-[var(--font-display)] text-[var(--color-muted-foreground)]/20 select-none">
                   {p.title.charAt(0)}
                 </span>
@@ -107,9 +102,27 @@ export default function ProjectsSection() {
         </div>
 
         <div className="text-center py-8">
-          <Button href="/projects" variant="outline">
-            View all projects
-          </Button>
+          <a href="/projects">
+            <SpecularButton
+              size="md"
+              radius={18}
+              tint="#ffffff"
+              tintOpacity={0.04}
+              textColor="#f5f5f5"
+              lineColor="#f59e0b"
+              baseColor="#525252"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse
+              proximity={250}
+            >
+              View all projects
+            </SpecularButton>
+          </a>
         </div>
       </div>
     </section>
