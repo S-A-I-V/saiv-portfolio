@@ -89,18 +89,30 @@ const dateStr = pubDate.toLocaleDateString("en-US", {
       <slot />
     </div>
 
-    <!-- Giscus comments placeholder -->
+    <!-- Giscus comments -->
     <section class="mt-16 border-t border-[var(--color-border)] pt-8">
       <h2
         class="mb-6 font-terminal text-lg text-[var(--color-terminal-green)]"
       >
         // comments
       </h2>
-      <div id="giscus-container">
-        <p class="font-terminal text-sm text-[var(--color-text-muted)]">
-          Comments powered by GitHub Discussions — coming soon.
-        </p>
-      </div>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="S-A-I-V/saiv-portfolio"
+        data-repo-id="R_kgDOWp00nw"
+        data-category="General"
+        data-category-id="DIC_kwDOWp00n84DO5fc"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="noborder_dark"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async
+      ></script>
     </section>
   </article>
 </BaseLayout>
