@@ -7,5 +7,5 @@ export { default as ScrollReveal } from "./ScrollReveal";
 export { default as TypewriterText } from "./TypewriterText";
 export { default as WordReveal } from "./WordReveal";
 export { default as NavLogo } from "./NavLogo";
-export { default as DevToolbar } from "./DevToolbar";
 export { default as SceneBackground } from "./SceneBackground";
+export { default as SocialDock } from "./SocialDock";

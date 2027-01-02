@@ -7,6 +7,7 @@ import ScrollReveal from "../ui/ScrollReveal";
 interface Feature {
   title: string;
   description: string;
+  image?: string;
   icon: JSX.Element;
 }
 
@@ -15,6 +16,7 @@ const FEATURES: Feature[] = [
     title: "Combat Robotics",
     description:
       "I design and build combat robots for competition. CAD, fabrication, weapon systems, drive electronics, arena strategy. Build logs and competition recaps.",
+    image: "/images/combat-robots.png",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -25,6 +27,7 @@ const FEATURES: Feature[] = [
     title: "Software Engineering",
     description:
       "Full-stack development, distributed systems, cloud infrastructure. Architecture decisions, debugging war stories, and how reliable software gets built.",
+    image: "/images/knowledge-graph.png",
     icon: (
       <svg className="h-5 w-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
@@ -73,7 +76,7 @@ export default function AboutSection() {
           <div className="mt-4 mb-4">
             <TypewriterText
               text="Build things, break things, write about it"
-              className="text-4xl md:text-5xl font-bold tracking-tight font-display"
+              className="text-3xl md:text-4xl font-bold tracking-tight font-display"
             />
           </div>
           <WordReveal
@@ -90,11 +93,15 @@ export default function AboutSection() {
           <div className="flex flex-col">
             {/* Image area with gold glow border — fixed height */}
             <div className="relative h-[440px] bg-[var(--color-muted)]/20 overflow-hidden border border-[var(--color-primary)]/20" style={{ boxShadow: "0 0 40px rgba(245,158,11,0.08), inset 0 0 40px rgba(245,158,11,0.03)" }}>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center">
-                  {feat.icon}
+              {feat.image ? (
+                <img src={feat.image} alt={feat.title} className="absolute inset-0 w-full h-full object-cover" />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center">
+                    {feat.icon}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             {/* Title + description + nav arrows on same row */}
             <div className="px-0 py-6 flex items-start justify-between gap-4 h-[180px]">
@@ -104,7 +111,7 @@ export default function AboutSection() {
                   {feat.description}
                 </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0 pt-1">
+              <div className="flex items-center gap-2 shrink-0 pt-1 mr-4">
                 <button
                   onClick={() => setActive(Math.max(0, active - 1))}
                   disabled={active === 0}
